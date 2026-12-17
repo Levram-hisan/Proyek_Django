@@ -1,7 +1,10 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="id">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blog Sederhana Django</title>
 </head>
 
@@ -10,13 +13,17 @@
         <h1><a href="/">Blog Saya</a></h1>
     </header>
 
-    {% for post in posts %}
-    <article>
-        <h2><a href="">{{ post.title }}</a></h2>
-        <p>Published: {{ post.published_date }}</p>
-        <p>{{ post.text|linebreaksbr }}</p>
-    </article>
-    {% endfor %}
+    <main>
+        {% for post in posts %}
+            <article>
+                <h2><a href="">{{ post.title }}</a></h2>
+                <p>Published: {{ post.published_date }}</p>
+                <p>{{ post.text|linebreaksbr }}</p>
+            </article>
+        {% empty %}
+            <p>Belum ada postingan yang dipublikasikan.</p>
+        {% endfor %}
+    </main>
 
 </body>
 
